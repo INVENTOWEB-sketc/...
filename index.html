@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INVENTO WEB | Evolución digital</title>
+
+<style>
+:root{
+  --azul:#0f172a;
+  --celeste:#38bdf8;
+  --blanco:#ffffff;
+  --gris:#f1f5f9;
+  --acento: #6366f1;
+  --whatsapp: #25d366;
+  --naranja: #fb923c; /* Color para promociones */
+}
+
+/* --- ANIMACIONES DE ENTRADA (NUEVAS) --- */
+@keyframes entradaIzquierda {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animar-titulo {
+  animation: entradaIzquierda 1s ease-out forwards;
+}
+
+.animar-subtitulo {
+  animation: entradaIzquierda 1.2s ease-out forwards;
+  display: block;
+}
+
+.animar-parrafo {
+  animation: entradaIzquierda 1.4s ease-out forwards;
+}
+/* --------------------------------------- */
+
+.cuadro-pago {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px;
+  border: 2px solid #1e88e5;
+  border-radius: 12px;
+  background: #41373788;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+}
+
+.cuadro-pago h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #05080a;
+}
+
+/* Pestañas */
+.tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.tab-btn {
+  padding: 10px 16px;
+  border: none;
+  cursor: pointer;
+  background: #eaeaea;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.tab-btn.active {
+  background: #1e88e5;
+  color: #fff;
+}
+
+/* Contenido */
+.tab-content {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* Estilos específicos para las DEMOS */
+.mini-web {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    height: 400px; 
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+.web-header {
+    padding: 10px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.web-content {
+    padding: 15px;
+    text-align: center;
+}
+
+.web-btn {
+    display: inline-block;
+    padding: 8px 15px;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    border-radius: 4px;
+    margin-top: 10px;
+    text-decoration: none;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+  background: #bbb8b8;
+  color:#1e293b;
+  line-height: 1.6;
+}
+
+/* FORMAS DE PAGO */
+.formas-pago{
+  margin-top: 20px;
+  padding: 20px 10px 10px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  text-align: center;
+}
+
+.titulo-pago{
+  display: block;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  margin-bottom: 15px;
+}
+
+.logos-pago{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.logos-pago img{
+  height: 36px;
+  object-fit: contain;
+  opacity: 0.95;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.logos-pago img:hover{
+  transform: scale(1.08);
+  opacity: 1;
+}
+
+@media(max-width:768px){
+  .logos-pago img{
+    height: 30px;
+  }
+}
+
+/* HEADER */
+header{
+  background:var(--azul);
+  padding:15px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.logo-container { display: flex; align-items: center; gap: 20px; }
+.logo-perfil {
+  width: 70px; height: 70px; border-radius: 50%;
+  background: var(--celeste); border: 3px solid var(--blanco);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; transition: transform 0.3s ease;
+}
+.logo-perfil img { width: 100%; height: 100%; object-fit: cover; }
+.logo-texto { color: var(--blanco); font-size: 28px; font-weight: 800; }
+.logo-texto span { color: var(--celeste); }
+
+nav a{ color:var(--blanco); text-decoration:none; margin-left:25px; font-weight: 500; transition: 0.3s; }
+nav a:hover { color: var(--celeste); }
+
+/* WHATSAPP FLOTANTE */
+.whatsapp-float {
+  position: fixed; width: 60px; height: 60px; bottom: 100px; right: 30px;
+  background-color: var(--whatsapp); color: #FFF; border-radius: 50px;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; z-index: 10000; animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* HERO */
+.hero{
+  min-height:85vh; display:flex; align-items:center; justify-content:center; text-align:center;
+  background: linear-gradient(rgba(15,23,42,0.85), rgba(15,23,42,0.85)), 
+              url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80') center/cover;
+  padding:40px 20px;
+}
+
+.hero h1{ color:white; font-size:clamp(30px, 5vw, 55px); }
+.hero h1 span{ color:var(--celeste); display: block; font-size: 0.6em; letter-spacing: 5px; margin-top: 10px;}
+.hero p{ color:#cbd5e1; margin:25px auto; font-size:20px; max-width: 600px; }
+
+.btn{
+  background:var(--celeste); color:var(--azul); padding:16px 35px;
+  text-decoration:none; border-radius:50px; font-weight:700;
+  display:inline-block; transition: 0.3s;
+}
+.btn:hover { transform: scale(1.05); background: white; }
+
+/* SECCIÓN PRECIOS Y PROMOCIONES */
+.precios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.precio-card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  position: relative;
+  transition: 0.3s;
+  border: 1px solid #f0e2e2;
+}
+
+.precio-card:hover { transform: translateY(-10px); border-color: var(--celeste); }
+
+.promo-tag {
+  position: absolute; top: 15px; right: 15px;
+  background: var(--naranja); color: white;
+  padding: 5px 15px; border-radius: 20px;
+  font-size: 12px; font-weight: bold; text-transform: uppercase;
+}
+
+.precio-card h3 { font-size: 24px; color: var(--azul); margin-bottom: 10px; }
+.monto { font-size: 40px; font-weight: 800; color: var(--celeste); margin: 20px 0; }
+.monto span { font-size: 18px; color: #64748b; }
+
+.lista-puntos { list-style: none; margin-bottom: 30px; text-align: left; }
+.lista-puntos li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.lista-puntos li::before { content: '✓'; color: var(--whatsapp); font-weight: bold; }
+
+/* SECCIÓN DEMOS / PROYECTOS */
+section{ padding:80px 8%; }
+h2{ text-align:center; margin-bottom:50px; font-size:36px; color:var(--azul); position: relative;}
+h2::after { content: ''; width: 60px; height: 4px; background: var(--celeste); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+.proyectos{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:30px; }
+.mini-web-container { background: #86ad6c83; border-radius: 15px; padding: 10px; border: 8px solid #334155; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
+.mini-web { background: white; height: 350px; border-radius: 5px; overflow-y: auto; font-size: 12px; position: relative; }
+
+/* CONTACTO */
+.contacto{ background:var(--azul); color:white; text-align:center; border-radius: 20px; margin: 0 8% 40px; padding: 60px; }
+
+footer { text-align: center; padding: 20px; background: #0a0f1d; color: white; font-size: 14px; }
+
+@media(max-width:768px){
+  header { flex-direction: column; gap: 15px; }
+  section { padding: 50px 5%; }
+  .contacto { margin: 0 5% 40px; padding: 40px 20px; }
+}
+
+/* RECOMENDACIONES */
+.recomendacion {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 25px 30px;
+  background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+  color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateX(-100%);
+  animation: slideIn 1s forwards;
+  animation-delay: 0.3s;
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.recomendacion h2 {
+  margin-bottom: 15px;
+  font-size: 1.5em;
+  text-align: center;
+}
+
+.recomendacion ul {
+  list-style: none;
+  padding: 0;
+}
+
+.recomendacion ul li {
+  margin-bottom: 10px;
+  padding-left: 15px;
+  position: relative;
+}
+
+.recomendacion ul li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #fff;
+  font-weight: bold;
+}
+
+.email-button {
+    position: fixed;
+    right: 20px;
+    bottom: 40px;
+    background-color: #007BFF;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.email-button:hover {
+    background-color: #0056b3;
+    transform: scale(1.1);
+}
+
+.cuadro-web {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 25px 20px;
+  background-color: rgba(33, 59, 77, 0.363);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.cuadro-web h2 {
+  color: #1f2936;
+  margin-bottom: 15px;
+}
+
+.cuadro-web p {
+  color: #333; 
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.cuadro-web .promo {
+  font-weight: bold;
+  color: #0f9d58;
+}
+
+.cuadro-web .btn-web {
+  display: inline-block;
+  padding: 12px 25px;
+  background-color: #25D366;
+  color: #253b49;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.cuadro-web .btn-web:hover {
+  background-color: #1ebe57;
+}
+
+.modal-contacto {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-contenido {
+  background-color: #dfd3d3d3;
+  margin: 15% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* --- ANIMACIÓN PARA PROYECTOS Y BOTÓN --- */
+@keyframes entradaIzquierdaProyectos {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animar-proyecto-1 {
+  animation: entradaIzquierdaProyectos 1s ease-out forwards;
+}
+
+.animar-proyecto-2 {
+  animation: entradaIzquierdaProyectos 1.3s ease-out forwards;
+}
+
+.animar-boton-mail {
+  animation: entradaIzquierdaProyectos 1.5s ease-out forwards;
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="https://wa.me/593983196298?text=Hola%2C+quiero+informaci%C3%B3n+sobre+el+servicio+de+p%C3%A1gina+web" class="whatsapp-float" target="_blank">
+  <svg width="35" height="35" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<header>
+  <div class="logo-container">
+    <div class="logo-perfil">
+      <img src="INVENTO WEB\LOGO,NG.jpeg" alt="Logo">
+    </div>
+    <div class="logo-texto">INVENTO <span>WEB</span></div>
+  </div>
+  <nav>
+    <a href="#proyectos">Demos</a>
+    <a href="#planes">Planes</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1 class="animar-titulo">INVENTO WEB<span class="animar-subtitulo">Evolución digital</span></h1>
+    <p class="animar-parrafo">La solución completa para impulsar tu negocio y aumentar tus ventas, sin importar la ciudad.</p>
+    <a class="btn" href="#planes">Ver Promociones</a>
+  </div>
+</section>
+<style>
+  .seccion-informativa {
+    max-width: 600px;
+    margin: 20px auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: 1px solid #ffcc00;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+
+  /* Subtítulo llamativo */
+  .subtitulo-importante {
+    background-color: #ffcc00;
+    color: #333;
+    margin: 0;
+    padding: 10px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .contenedor-tabla {
+    overflow-x: auto;
+    background-color: white;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 300px;
+  }
+
+  th, td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+  }
+
+  th {
+    background-color: #fcfcfc;
+    color: #666;
+    font-size: 0.9rem;
+  }
+
+  .destacado-pago {
+    color: #e63946;
+    font-weight: bold;
+    display: block;
+  }
+
+  /* Ajuste para móviles */
+  @media (max-width: 480px) {
+    .subtitulo-importante { font-size: 1rem; }
+    th, td { padding: 10px; font-size: 0.85rem; }
+  }
+</style>
+
+<div class="seccion-informativa">
+  <h2 class="subtitulo-importante">⚠️ ¡IMPORTANTE!</h2>
+  
+  <div class="contenedor-tabla">
+    <table>
+      <thead>
+        <tr>
+          <th>Plan de Hosting</th>
+          <th>Nombre de Dominio</th>
+          <th>Inversión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Básico</strong></td>
+          <td>Subdominio gratuito</td>
+          <td>Sin costo</td>
+        </tr>
+        <tr>
+          <td><strong>Premium</strong></td>
+          <td>Nombre Propio (.com, .net)</td>
+          <td>
+            <span class="destacado-pago">Costo adicional</span>
+            <small>(Requiere pago anticipado)</small>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<section id="planes" style="background: #bbb8b8">
+  <h2>PLANES Y PROMOCIONES </h2>
+  <p style="text-align: center;">Escoge el impulso que tu negocio necesita hoy.</p>
+
+  <div class="precios-grid">
+    <div class="precio-card">
+      <h3>Pagina Web sencilla</h3>
+      <p>Ideal para servicios rápidos</p>
+      <div class="monto">$59,99 <span>/ pago único</span></div>
+      <ul class="lista-puntos">
+        <li>Página web con información básica</li>
+        <li>Funciona en celular y PC</li>
+        <li>Contacto rápido por WhatsApp</li>
+        <li>Datos del negocio y logo</li>
+      </ul>
+      <a href="https://wa.me/593983196298?text=Hola%2C+quiero+informaci%C3%B3n+sobre+el+servicio+de+p%C3%A1gina+web" class="btn">Me interesa</a>
+    </div>
+
+    <div class="precio-card" style="border-color: var(--celeste); background: #f8fafc;">
+      <div class="promo-tag">Más vendido</div>
+      <h3>Negocio Completo</h3>
+      <p>Para empresas en crecimiento</p>
+      <div class="monto">$99,99 <span>/ pago único</span></div>
+      <ul class="lista-puntos">
+        <li>Hasta 5 secciones internas</li>
+        <li>Formulario de contacto</li>
+        <li>Google Maps integrado</li>
+        <li>Correos corporativos</li>
+      </ul>
+      <a href="https://wa.me/593983196298?text=Hola%2C+quiero+informaci%C3%B3n+sobre+el+servicio+de+p%C3%A1gina+web" class="btn" style="background: var(--azul); color: white;">Lo quiero</a>
+    </div>
+
+    <div class="precio-card">
+      <div class="promo-tag" style="background: var(--acento);">Pro</div>
+      <h3>Tienda Online</h3>
+      <p>Vende tus productos 24/7</p>
+      <div class="monto">$199,99 <span>/ pago único</span></div>
+      <ul class="lista-puntos">
+        <li>compras de productos</li>
+        <li>Gestión de inventario</li>
+        <li>Pagos vinculados directamente con tu paypal</li>
+        <li>Capacitación de uso</li>
+      </ul>
+      <a href="https://wa.me/593983196298?text=Hola%2C+quiero+informaci%C3%B3n+sobre+el+servicio+de+p%C3%A1gina+web" class="btn">Consultar</a>
+    </div>
+  </div>
+</section>
+
+<div class="recomendacion">
+  <h2>Guía para tu página web</h2>
+  <ul>
+    <li>Define tu objetivo: ¿Ventas, portafolio o información?</li>
+    <li>Elige un diseño claro y profesional.</li>
+    <li>Prepara tus textos e imágenes de buena calidad.</li>
+    <li>Indica tus colores y estilo de marca.</li>
+    <li>Incluye botones de contacto visibles.</li>
+  </ul>
+</div>
+
+<div class="cuadro-pago">
+  <h2>🔒 SEGURIDAD Y PAGO</h2>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab(event, 'pago')">🔐 Pago</button>
+    <button class="tab-btn" onclick="openTab(event, 'entrega')">🚀 Entrega</button>
+  </div>
+  <div class="tab-content">
+    <div id="pago" class="tab-panel active">
+      <p>El pago del servicio se realiza al recibir el enlace de la página web para su revisión.</p>
+      <p>En caso de no realizar el pago, la página web será eliminada automáticamente.</p>
+    </div>
+    <div id="entrega" class="tab-panel">
+      <p>La página web se entrega mediante un enlace funcional, lista para su revisión y uso.</p>
+    </div>
+  </div>
+</div>
+
+<section id="proyectos">
+  <h2>EFICIENCIA DEMOSTRADA</h2>
+  <div class="proyectos">
+    
+    <div class="mini-web-container animar-proyecto-1">
+        <div class="mini-web">
+            <div class="web-header" style="background:#1a1a1a; color:#d4af37; display: flex; justify-content: space-between; align-items: center;">
+                <span>RESTAURANTE ELITE</span>
+                <span style="font-size: 8px;">☰ MENU</span>
+            </div>
+            <div style="height:150px; background:linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=500') center/cover;"></div>
+            <div class="web-content">
+                <h3 style="font-size: 16px; font-weight: 900; color: #1a1a1a; margin-bottom: 5px;">SABORES QUE ENAMORAN</h3>
+                <p style="font-size: 11px; color: #666;">Reserva hoy tu mesa en el corazón de Quito y vive una experiencia única.</p>
+                <div class="web-btn" style="background:#d4af37; color:white;">VER CARTA DIGITAL</div>
+            </div>
+        </div>
+        <p style="text-align:center; padding-top:15px; font-weight:900; color: var(--azul);">SECTOR GASTRONÓMICO</p>
+    </div>
+    
+    <div class="mini-web-container animar-proyecto-2">
+        <div class="mini-web">
+            <div class="web-header" style="background:#0ea5e9; color:white; text-align: center;">
+                <span>AQUA VITAL QUITO</span>
+            </div>
+            <div style="height:150px; background:url('INVENTO WEB/fsm.jpg') center/cover;"></div>
+
+            <div class="web-content" style="background: #f0f9ff; flex-grow: 1;">
+                <h3 style="font-size: 16px; font-weight: 900; color: #0369a1; margin-bottom: 5px;">PUREZA EN CADA GOTA</h3>
+                <p style="font-size: 11px; color: #075985;">Entrega a domicilio de bidones y botellas purificadas con ozono.</p>
+                <div class="web-btn" style="background:#0ea5e9; color:white;">PEDIR POR WHATSAPP</div>
+            </div>
+        </div>
+        <p style="text-align:center; padding-top:15px; font-weight:900; color: var(--azul);">SECTOR SERVICIOS / AGUA</p>
+    </div>
+
+  </div>
+</section>
+
+<a href="mailto:inventoweb2025@gmail.com?subject=Consulta%20desde%20pagina%20web" class="email-button animar-boton-mail">
+  📧 Contáctanos
+</a>
+
+<div class="cuadro-web">
+  <h2>¿Por qué tener una página web?</h2>
+  <p>Hoy en día una página web es esencial para que tu negocio crezca, genere confianza y esté disponible las 24 horas desde cualquier celular o computadora.</p>
+ <p class="promo" style="color: #081f06;">🚀 Aprovecha nuestras <strong>promociones especiales</strong> y lleva tu negocio al mundo digital con una página web profesional.</p>
+  <a href="https://wa.me/593983196298?text=Hola%2C+quiero+informaci%C3%B3n+sobre+el+servicio+de+p%C3%A1gina+web" class="btn-web" target="_blank">Contáctanos ahora</a>
+
+</div>
+
+<script>
+function openTab(evt, tabId) {
+  const panels = document.querySelectorAll(".tab-panel");
+  const buttons = document.querySelectorAll(".tab-btn");
+  panels.forEach(p => p.classList.remove("active"));
+  buttons.forEach(b => b.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
+  evt.currentTarget.classList.add("active");
+}
+</script>
+
+<footer>
+  <div class="formas-pago">
+    <span class="titulo-pago">Formas de pago</span>
+    <div class="logos-pago">
+      <img src="INVENTO WEB\PICHINCHA.jpg" alt="Banco Pichincha">
+      <img src="INVENTO WEB\images.jfif" alt="Deuna">
+      <img src="INVENTO WEB\PAYPAL.png" alt="PayPal">
+    </div>
+  </div>
+  INVENTO WEB | Quito - Ecuador | 2025
+</footer>
+
+</body>
+</html>
